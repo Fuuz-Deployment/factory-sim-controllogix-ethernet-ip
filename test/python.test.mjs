@@ -28,7 +28,7 @@ const fails = (r, k, re) => { assert.equal(r[k].ok, false, `${k} should fail`); 
 before(async () => { if (PY) { ctx = await start(); } });
 after(async () => { if (ctx) { await ctx.stop(); } });
 
-test('pycomm3: identity, tag list, UDT definitions, every type, fragmented arrays, writes, bits, clock', { skip: !has('pycomm3') && 'pycomm3 not installed (sims/.venv-test)' }, async () => {
+test('pycomm3: identity, tag list, UDT definitions, every type, fragmented arrays, writes, bits, clock', { skip: !has('pycomm3') && 'pycomm3 not installed (.venv-test)' }, async () => {
   const r = await run('pycomm3');
   ok(r, 'open');
   const info = ok(r, 'info');
@@ -66,7 +66,7 @@ test('pycomm3: identity, tag list, UDT definitions, every type, fragmented array
   assert.equal(ctx.sim.get('Line_SpeedSP').value, 275.5, 'the write reached the core');
 });
 
-test('pylogix: device properties, reads, arrays, bits, writes, tag list with programs and UDTs, clock', { skip: !has('pylogix') && 'pylogix not installed (sims/.venv-test)' }, async () => {
+test('pylogix: device properties, reads, arrays, bits, writes, tag list with programs and UDTs, clock', { skip: !has('pylogix') && 'pylogix not installed (.venv-test)' }, async () => {
   const r = await run('pylogix');
   const props = ok(r, 'device_properties');
   assert.equal(props.ProductName, '1756-L83E/B');

@@ -1,5 +1,5 @@
 # Allen-Bradley Logix simulators: a ControlLogix 5580 and a CompactLogix 5380, each its own controller.
-#   alone:  docker compose -f apps/enip-logix/docker-compose.yml up -d --build      (from sims/)
+#   alone:  docker compose up -d --build   (from source, for development; the installer uses install/docker-compose.yml)
 #   all:    docker compose up -d --build                                            (root compose)
 #
 # On the plant-floor network each controller listens on the real EtherNet/IP port 44818 (TCP and
@@ -8,8 +8,8 @@
 # address your clients use (the plant-floor IP for the Fuuz gateway, the PC's IP for tools on it).
 
 x-logix: &logix
-  build: { context: ../.., dockerfile: apps/enip-logix/Dockerfile }
-  image: plant-sim/enip-logix:0.1.0
+  build: .
+  image: plant-sim-enip-logix:dev
   restart: unless-stopped
 
 services:
@@ -17,7 +17,7 @@ services:
     <<: *logix
     hostname: logix-l83e
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ab-1756-l83e
       DEVICE_NAME: ${LOGIX_L83E_NAME:-}
@@ -36,7 +36,7 @@ services:
     <<: *logix
     hostname: logix-l330er
     environment:
-      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # core/API.md § Access
+      SIM_ALLOWED_ORIGINS: ${SIM_ALLOWED_ORIGINS:-}   # @fuuz-sims/sdk core/API.md § Access
       SIM_API_TOKEN: ${SIM_API_TOKEN:-}
       PRESET: ab-5069-l330er
       DEVICE_NAME: ${LOGIX_L330ER_NAME:-}

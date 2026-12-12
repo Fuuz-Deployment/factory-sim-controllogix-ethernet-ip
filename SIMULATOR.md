@@ -24,7 +24,7 @@ PROTOCOL_PORT=44819 node src/main.mjs # another port (pycomm3 "127.0.0.1:44819/0
 npm test                              # raw byte-level, st-ethernet-ip, pycomm3 + pylogix (sims/.venv-test)
 node tools/make-preset.mjs            # regenerate both presets
 ```
-Docker: `docker compose -f apps/enip-logix/docker-compose.yml up -d --build` from `sims/` starts
+Docker: `docker compose up -d --build            # from source, on the plant-floor network
 `logix-l83e` (172.30.0.31, host 44818, UI 7031) and `logix-l330er` (172.30.0.32, host 44819,
 UI 7032). Set `ADVERTISE_IP` to the address clients use; ListIdentity reports it.
 
