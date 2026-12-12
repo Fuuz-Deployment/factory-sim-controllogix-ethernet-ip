@@ -6,11 +6,15 @@
     "categories": [
       "Manufacturing"
     ],
-    "heroImage": {
-      "image": "images/main.png",
+    "mainImage": {
+      "file": "images/main.png",
       "alt": "Factory Sim ControlLogix EtherNet-IP: the Allen-Bradley ControlLogix (EtherNet/IP) simulator, a Fuuz package"
     },
-    "description": "An Allen-Bradley ControlLogix 5580 on EtherNet/IP: tags, UDTs, program-scoped tags. This package connects it to Fuuz: it adds 2 devices, 8 device subscriptions, 4 data flows and 2 screens to your tenant, bound to the device gateway the Factory Simulation Suite installs and pairs as sims-gateway.\n\nUse it to read and write a Rockwell PLC both ways. Bootcamp course 5. The simulator runs in Docker on your own computer, on its native protocol and port, with a web page to watch it run and to inject faults, so you can build, test, demo and teach without a real plant.\n\nInstall the simulator with the Factory Simulation Suite installer (Windows, macOS or Linux), pair its gateway with your tenant once, then install this package into the same tenant.",
+    "description": [
+      "An Allen-Bradley ControlLogix 5580 on EtherNet/IP: tags, UDTs, program-scoped tags. This package connects it to Fuuz: it adds 2 devices, 8 device subscriptions, 4 data flows and 2 screens to your tenant, bound to the device gateway the Factory Simulation Suite installs and pairs as sims-gateway.",
+      "Use it to read and write a Rockwell PLC both ways. Bootcamp course 5. The simulator runs in Docker on your own computer, on its native protocol and port, with a web page to watch it run and to inject faults, so you can build, test, demo and teach without a real plant.",
+      "Install the simulator with the Factory Simulation Suite installer (Windows, macOS or Linux), pair its gateway with your tenant once, then install this package into the same tenant."
+    ],
     "highlights": [
       {
         "title": "Ready-made devices on sims-gateway",
@@ -24,7 +28,8 @@
         "title": "Equipment that answers like the real thing",
         "body": "Read and write a Rockwell PLC both ways. Bootcamp course 5."
       }
-    ]
+    ],
+    "screenshots": []
   },
   "pricing": {
     "model": "free",
@@ -59,7 +64,7 @@
         "image": ""
       },
       {
-        "text": "Install this package into the same tenant.",
+        "text": "Install this package (Plant Sim ControlLogix EtherNet-IP@1.3.1.fuuz) into the same tenant.",
         "image": ""
       },
       {
