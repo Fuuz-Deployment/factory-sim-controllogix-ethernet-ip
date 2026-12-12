@@ -1,2 +1,32 @@
-# factory-sim-controllogix-ethernet-ip
-Fuuz package for a Factory Simulation Suite simulator (marketplace listing)
+# Factory Sim ControlLogix EtherNet-IP
+
+An Allen-Bradley ControlLogix 5580 on EtherNet/IP: tags, UDTs, program-scoped tags. Read and write a Rockwell PLC both ways. Bootcamp course 5.
+
+This is the Fuuz package for the **Allen-Bradley ControlLogix (EtherNet/IP)** simulator (`enip-logix`) of the [Factory Simulation Suite](https://github.com/Fuuz-Deployment/factory-simulation-suite):
+realistic plant machines and business systems that run in Docker on your own computer. It adds to your Fuuz tenant
+2 devices, 8 device subscriptions, 4 data flows and 2 screens, bound to the device gateway the suite installs and pairs as `sims-gateway`.
+
+## Install
+
+1. Install the simulator with the Factory Simulation Suite installer: on Windows download
+   [Install-ControlLogix.cmd](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/Install-ControlLogix.cmd) and double-click it, or in PowerShell
+   `& ([scriptblock]::Create((irm https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.ps1))) -Sim enip-logix`. On macOS or Linux:
+   `curl -fsSL https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/install.sh | bash -s -- enip-logix`.
+2. Pair the gateway once: open http://localhost:5990, sign in with your Fuuz email, password and domain, pick your
+   tenant, keep the suggested gateway user email and click **Create/Log in user**. It pairs as `sims-gateway`.
+3. Install this package into the same tenant from the Fuuz Marketplace, or import
+   [plant-sim-controllogix-ethernet-ip-1.3.1.fuuz](https://github.com/Fuuz-Deployment/factory-sim-controllogix-ethernet-ip/releases/latest) from the latest release.
+4. Give yourself the **Plant Simulators** role, then open **ControlLogix Dashboard**. The simulator's own page (from the launch panel at
+   http://localhost:7990) walks through the same steps under **Connect to Fuuz**.
+
+## What's inside
+
+- Devices: simsLogixL83e, simsLogixL83eSlow
+- Screens: Plant Sim ControlLogix Dashboard, Plant Sim ControlLogix Native
+- Routes: ControlLogix Dashboard, ControlLogix (native)
+- Data flows: simsDeviceDashboard, simsNativeSeed, simsLogixLive, simsLogixRead
+- Roles: Plant Simulators
+- Device subscriptions: 8
+
+Version 1.3.1. Built from [fuuz-plant-sim](https://github.com/Fuuz-Deployment/fuuz-plant-sim) and released with
+Factory Simulation Suite 0.3.6. For development, demos and training, not for production use.
