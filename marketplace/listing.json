@@ -30,7 +30,16 @@
         "body": "Factory Sim ControlLogix EtherNet-IP Package adds the devices, data flows and ControlLogix Dashboard, already pointed at this simulator."
       }
     ],
-    "screenshots": []
+    "screenshots": [
+      {
+        "file": "images/photo-1.jpg",
+        "caption": "Reference photo: a control cabinet with I/O, breakers and terminal blocks. Photo: Markus Spiske on Unsplash."
+      },
+      {
+        "file": "images/photo-2.jpg",
+        "caption": "Reference photo: a plant control room with operator consoles. Photo: Dmitrijs Safrans on Unsplash."
+      }
+    ]
   },
   "pricing": {
     "model": "free",
