@@ -9,7 +9,7 @@ the code; it is not a protocol reference. Multi-byte values are little-endian.
 
 | Port | Use |
 |---|---|
-| TCP 44818 (`PROTOCOL_PORT`) | encapsulation sessions, explicit messaging |
+| TCP 44818 (`PROTOCOL_PORT`, on `BIND_HOST`, default every address) | encapsulation sessions, explicit messaging |
 | UDP 44818 (same port) | ListIdentity and ListServices only (broadcast discovery); skipped if the port is taken |
 | HTTP 8080 | sim-core config UI and API |
 
