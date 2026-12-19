@@ -58,7 +58,7 @@ function firstIPv4() {
   return '127.0.0.1';
 }
 
-export async function startServer(sim, { port = +(process.env.PROTOCOL_PORT || 44818), host = '0.0.0.0', udp = true, advertisePort = +(process.env.LISTIDENTITY_PORT || 44818) } = {}) {
+export async function startServer(sim, { port = +(process.env.PROTOCOL_PORT || 44818), host = '0.0.0.0', udp = true, advertisePort = +(process.env.LISTIDENTITY_PORT || 44818), advertiseIp = process.env.ADVERTISE_IP } = {}) {
   const ctl = new Controller(sim);
   let tcp = null, udpSock = null;
   const socks = new Map();          /* socket -> { client, session, conns:Set } */
@@ -69,7 +69,7 @@ export async function startServer(sim, { port = +(process.env.PROTOCOL_PORT || 4
 
   /* ── ListIdentity / ListServices bodies ── */
   const advertisedIp = localAddr => {
-    const ip = settings().advertiseIp || process.env.ADVERTISE_IP || (localAddr && !/^(::|0\.0\.0\.0)$/.test(localAddr) ? localAddr.replace(/^::ffff:/, '') : firstIPv4());
+    const ip = settings().advertiseIp || advertiseIp || (localAddr && !/^(::|0\.0\.0\.0)$/.test(localAddr) ? localAddr.replace(/^::ffff:/, '') : firstIPv4());
     return /^\d+\.\d+\.\d+\.\d+$/.test(ip) ? ip : firstIPv4();
   };
   const listIdentity = localAddr => {

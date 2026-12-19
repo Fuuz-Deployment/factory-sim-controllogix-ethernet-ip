@@ -1,15 +1,15 @@
 {
   "name": "factory-sim-controllogix-ethernet-ip",
-  "version": "1.4.3",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Allen-Bradley ControlLogix 5580 / CompactLogix 5380 simulator: EtherNet/IP + CIP Logix tag services on the plant-sim core.",
-  "main": "src/main.mjs",
+  "main": "src/launch.mjs",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "start": "node src/main.mjs",
+    "start": "node src/launch.mjs",
     "preset": "node tools/make-preset.mjs",
     "test": "node --test --test-force-exit --test-timeout=60000 --test-reporter=spec \"test/*.test.mjs\""
   },

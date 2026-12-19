@@ -18,15 +18,22 @@ Both carry the same packaging-line program (141 core tags): `Line` (LINE_STATUS)
 STRING, arrays, BOOL arrays, UDTs (with BOOL members, nested STRINGs and arrays).
 
 ## Run
+The fuuz-sim app starts both controllers in one process with the environment in [install/sim.json](install/sim.json)
+(README.md, "Two controllers in one process"): the L83E on 198.18.0.31:44818 (UI 7031) and the L330ER on
+198.18.0.32:44818 (UI 7032). Those two addresses have to exist on the computer first (README.md, "The controllers'
+IP addresses"). From source (Node.js 22 or later):
+
 ```
-node src/main.mjs                     # UI + API http://localhost:8080, EtherNet/IP tcp/udp 44818
+npm ci
+UI_PORT=7031 INSTANCES=l83e,l330er L83E_BIND_HOST=198.18.0.31 L83E_ADVERTISE_IP=198.18.0.31 L83E_ADVERTISE_HOST=198.18.0.31 \
+  L330ER_PRESET=ab-5069-l330er L330ER_UI_PORT=7032 L330ER_BIND_HOST=198.18.0.32 L330ER_ADVERTISE_IP=198.18.0.32 L330ER_ADVERTISE_HOST=198.18.0.32 npm start
+node src/main.mjs                     # one controller: UI + API http://localhost:8080, EtherNet/IP tcp/udp 44818 on every address
 PROTOCOL_PORT=44819 node src/main.mjs # another port (pycomm3 "127.0.0.1:44819/0", pylogix comm.Port)
-npm test                              # raw byte-level, st-ethernet-ip, pycomm3 + pylogix (sims/.venv-test)
+npm test                              # raw byte-level, st-ethernet-ip, pycomm3 + pylogix (.venv-test), the launcher
 node tools/make-preset.mjs            # regenerate both presets
 ```
-Docker: `docker compose up -d --build            # from source, on the plant-floor network
-`logix-l83e` (172.30.0.31, host 44818, UI 7031) and `logix-l330er` (172.30.0.32, host 44819,
-UI 7032). Set `ADVERTISE_IP` to the address clients use; ListIdentity reports it.
+`BIND_HOST` is the address EtherNet/IP listens on (default: every address). Set `ADVERTISE_IP` to the address
+clients use; ListIdentity reports it.
 
 Connect a client: pycomm3 `LogixDriver('host/0')`, pylogix `PLC('host')` with `ProcessorSlot = 0`,
 Optix RA driver route `host\Backplane\0`, Ignition / Kepware: Logix driver, path `1,0`.
