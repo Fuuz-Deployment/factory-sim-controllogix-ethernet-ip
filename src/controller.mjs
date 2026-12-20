@@ -25,7 +25,7 @@ export const SETTINGS_DEFAULTS = {
   minorFault: false,          /* status bit 8, as on many real controllers */
   notRunningMode: 'program',  /* what the core's "not running" fault looks like: program | faulted */
   protocolErrorStatus: 0x02,  /* the general status a protocolError fault answers with */
-  advertiseIp: '',            /* the IP ListIdentity reports (Docker: the host's address) */
+  advertiseIp: '',            /* the IP ListIdentity reports (default: the socket's local address) */
   systemEntries: true,        /* Program: / Task: / Map: / __ entries in the tag list */
   programs: ['MainProgram'],
   udts: {},

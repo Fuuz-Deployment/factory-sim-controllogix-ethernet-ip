@@ -1,6 +1,6 @@
 # enip-logix acceptance
 
-Run against the simulator on the host (Docker or `node src/main.mjs`). Tick each line; note the
+Run against the simulator on the host (the fuuz-sim app, or `npm start` / `node src/main.mjs`). Tick each line; note the
 client version and anything that differs. Capture a Wireshark trace (filter `enip || cip`) for
 every client whose behavior is new to us, and file what it sends that the simulator does not
 answer (look for status 0x08 / 0x05 / 0x14 in the Log tab).
@@ -19,7 +19,7 @@ answer (look for status 0x08 / 0x05 / 0x14 in the Log tab).
       negotiation; all of these are covered by the raw tests, but run the real tools once.
 
 ## Fuuz gateway (EtherNet/IP / Allen-Bradley driver)
-- [ ] Gateway on the plant-floor network: connect to `172.30.0.31`, path / slot 0
+- [ ] Gateway (in Docker): device IP 198.18.0.31 (the L83E; the driver always uses port 44818), slot 0
 - [ ] Browse (if the driver browses): Line, Motor, Recipe, Conveyor UDTs and both programs appear
 - [ ] Subscribe to `Line.Speed`, `Line.GoodCount`, `Motor[2].Amps`, `Recipe.Name`,
       `Program:MainProgram.CycleCount`, `Alarm` (BOOL[64]); values move
@@ -31,7 +31,7 @@ answer (look for status 0x08 / 0x05 / 0x14 in the Log tab).
 - [ ] Note the connection size it opens (Clients tab) and whether it uses instance ids (Log tab)
 
 ## FactoryTalk Optix (RA EtherNet/IP driver)
-- [ ] Station route `172.30.0.31\Backplane\0` (L83E) and `…32\Backplane\0` (L330ER)
+- [ ] Station route `198.18.0.31\Backplane\0` (L83E) and `198.18.0.32\Backplane\0` (L330ER), both on port 44818
 - [ ] Online tag import: UDTs and program tags import; AOI note: none in the presets
 - [ ] Controller variables: Vendor, Product code, Catalog number, Controller name, Mode (Remote
       Run / Remote Program / Fault), the four fault booleans follow the scenarios
@@ -47,5 +47,5 @@ answer (look for status 0x08 / 0x05 / 0x14 in the Log tab).
 - [ ] Automatic tag generation lists UDT members and program tags
 
 ## UDP discovery
-- [ ] pylogix `Discover()` / RSLinx-style broadcast on the plant-floor network finds both
-      controllers with the advertised IP (Docker bridge does not carry broadcasts from the host)
+- [ ] ListIdentity on UDP 198.18.0.31:44818 and 198.18.0.32:44818 answers with each controller's own IP (a
+      broadcast `Discover()` does not reach controllers bound to their own addresses)

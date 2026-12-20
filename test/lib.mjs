@@ -43,11 +43,11 @@ export const u16 = v => { const b = Buffer.alloc(2); b.writeUInt16LE(v); return 
 export const u32 = v => { const b = Buffer.alloc(4); b.writeUInt32LE(v >>> 0); return b; };
 
 export class RawClient {
-  constructor(port) { this.port = port; this.buf = Buffer.alloc(0); this.waiters = []; this.closed = false; this.session = 0; this.seq = 0; }
+  constructor(port, host = '127.0.0.1') { this.port = port; this.host = host; this.buf = Buffer.alloc(0); this.waiters = []; this.closed = false; this.session = 0; this.seq = 0; }
   connect() {
     return new Promise((res, rej) => {
       let up = false;
-      this.sock = net.connect(this.port, '127.0.0.1', () => { up = true; res(this); });
+      this.sock = net.connect(this.port, this.host, () => { up = true; res(this); });
       this.sock.on('data', d => { this.buf = Buffer.concat([this.buf, d]); this.drain(); });
       this.sock.on('close', () => { this.closed = true; for (const w of this.waiters.splice(0)) { clearTimeout(w.t); w.res(null); } if (!up) { rej(new Error('connection closed before connect')); } });
       this.sock.on('error', e => { if (!up) { rej(e); } });
